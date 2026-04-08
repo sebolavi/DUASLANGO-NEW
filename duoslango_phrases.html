@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DuoSlangO — Phrases</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#09101f;--card:#13202f;--card2:#18293b;
+  --acc:#F7C948;--teal:#4ECDC4;
+  --text:#C8D8E8;--text-hi:#EEF4FA;--mut:#8aa4ba;--border:#1c2d3f;
+  --wayan:#4ECDC4;--kadek:#FF6B6B;--made:#A78BFA;--ayu:#F7C948;--dewi:#FF9EAA;--komang:#7EC8A4;
+}
+html,body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;font-size:15px}
+
+/* LAYOUT — sidebar left + main right */
+.layout{display:flex;max-width:460px;margin:0 auto;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{width:50px;flex-shrink:0;background:#0b1520;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:5px;position:fixed;top:45vh;bottom:0;z-index:39;overflow-y:auto;scrollbar-width:none}
+.sidebar::-webkit-scrollbar{display:none}
+.sb-btn{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;border:1.5px solid transparent;transition:all .15s;flex-shrink:0;position:relative;user-select:none}
+.sb-btn:hover{background:var(--card2)}
+.sb-btn.active{background:var(--card2);border-color:var(--acc)}
+.sb-btn.active::after{content:'';position:absolute;right:-2px;top:50%;transform:translateY(-50%);width:3px;height:18px;background:var(--acc);border-radius:2px 0 0 2px}
+.sb-sep{width:22px;height:1px;background:var(--border);margin:3px 0;flex-shrink:0}
+
+/* MAIN */
+.main{flex:1;margin-left:50px;min-width:0;padding-bottom:140px}
+
+/* MODE TABS */
+.mode-tabs{display:flex;border-bottom:1px solid var(--border);background:#0b1520;position:sticky;top:0;z-index:40}
+.mtab{flex:1;padding:12px 4px;text-align:center;font-size:12px;font-weight:600;color:var(--mut);cursor:pointer;border:none;background:transparent;border-bottom:2px solid transparent;transition:all .15s;letter-spacing:.03em;font-family:'Inter',sans-serif;text-transform:uppercase}
+.mtab.active{color:var(--acc);border-bottom-color:var(--acc)}
+
+/* TOPBAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 10px}
+.page-title{font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--text-hi);letter-spacing:-.3px}
+.lv-badge{font-size:11px;font-weight:500;color:var(--teal);background:rgba(78,205,196,.08);border:1px solid rgba(78,205,196,.15);border-radius:20px;padding:4px 11px}
+
+/* ACTIVE THEMES ROW */
+.active-themes{display:flex;gap:6px;padding:0 14px 12px;flex-wrap:wrap;min-height:16px}
+.a-tag{display:flex;align-items:center;gap:4px;padding:4px 11px;border-radius:20px;background:rgba(247,201,72,.07);border:1px solid rgba(247,201,72,.18);font-size:12px;font-weight:500;color:var(--acc)}
+/* LESSON PILLS */
+.lesson-row{display:flex;gap:7px;padding:0 14px 14px;overflow-x:auto;scrollbar-width:none}
+.lesson-row::-webkit-scrollbar{display:none}
+.lpill{padding:7px 15px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--mut);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .15s;flex-shrink:0;font-family:'Inter',sans-serif}
+.lpill.active{background:var(--acc);color:#09101f;border-color:var(--acc);font-weight:600}
+/* PROGRESS */
+.prog-row{display:flex;align-items:center;gap:10px;margin:0 14px 14px}
+.prog-bar{flex:1;height:3px;background:#1c2d3f;border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--acc));border-radius:2px;transition:width .4s}
+.prog-txt{font-size:13px;color:var(--mut)}
+/* PATTERN BOX */
+.pat-box{margin:0 14px 14px;background:#0c1928;border:1px solid #1a2d3f;border-radius:14px;padding:14px;cursor:pointer}
+.pat-lbl{font-size:12px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.pat-main{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--text-hi);margin-bottom:4px}
+.pat-en{font-size:13px;color:var(--mut)}
+.pat-body{display:none;margin-top:11px;padding-top:11px;border-top:1px solid var(--border)}
+.pat-box.open .pat-body{display:block}
+.pat-note{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:9px}
+.pat-ex{font-size:13px;color:var(--teal);font-family:'Fraunces',serif;font-style:italic;margin-bottom:4px}
+/* MIKE HINT */
+.mike{margin:0 14px 14px;background:#0c1928;border-left:3px solid var(--acc);border-radius:0 12px 12px 0;padding:12px 14px;display:flex;gap:10px}
+.mike-ico{font-size:16px;flex-shrink:0;margin-top:2px}
+.mike-body{flex:1;min-width:0}
+.mike-lbl{font-size:12px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.mike-txt{font-size:14px;color:var(--text);line-height:1.65}
+.mike-audio{display:flex;align-items:center;gap:8px;margin-top:9px;cursor:pointer}
+.mike-playbtn{width:24px;height:24px;border-radius:50%;background:rgba(247,201,72,.1);border:1px solid rgba(247,201,72,.2);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--acc);flex-shrink:0}
+.mike-wbar{flex:1;height:2px;background:#1c2d3f;border-radius:1px;overflow:hidden}
+.mike-wfill{height:100%;width:0;background:var(--acc);border-radius:1px}
+.mike-dur{font-size:12px;color:var(--mut)}
+.mike-x{font-size:14px;color:var(--mut);cursor:pointer;align-self:flex-start;flex-shrink:0}
+/* AVATAR SELECTOR */
+.av-selector{display:flex;gap:10px;padding:0 14px 14px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.av-selector::-webkit-scrollbar{display:none}
+.av-sel-lbl{font-size:12px;color:var(--mut);font-weight:500;white-space:nowrap;flex-shrink:0}
+.av-sel-item{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex-shrink:0}
+.av-sel-ring{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid var(--border);background:var(--card);transition:all .15s}
+.av-sel-item.active .av-sel-ring{border-color:var(--acc);background:var(--card2)}
+.av-sel-name{font-size:11px;color:var(--mut);font-weight:500}
+.av-sel-item.active .av-sel-name{color:var(--acc)}
+/* MODE TOGGLE */
+.mode-toggle{display:flex;margin:0 14px 14px;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.mtog{flex:1;padding:10px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--mut);cursor:pointer;border:none;background:transparent;transition:all .15s;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px}
+.mtog.active{background:var(--card2);color:var(--text-hi)}
+/* BUBBLES */
+.bubbles{padding:0 14px;display:flex;flex-direction:column;gap:8px}
+.brow{display:flex;align-items:flex-end;gap:8px}
+.brow.r{flex-direction:row-reverse}
+.av{display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0}
+.av-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;border:1.5px solid transparent}
+.av-lbl{font-size:11px;color:var(--mut);font-weight:500}
+.bub{max-width:72%;border-radius:18px;padding:12px 14px;cursor:pointer;transition:transform .12s}
+.bub:active{transform:scale(.97)}
+.bub.l{background:var(--card2);border:1px solid var(--border);border-bottom-left-radius:4px}
+.bub.r{background:#F7C948;border:1px solid #e0b430;border-bottom-right-radius:4px}
+.bub-indo{font-family:'Fraunces',serif;font-size:17px;font-weight:600;color:var(--text-hi);line-height:1.35;margin-bottom:2px}
+.bub-trans{font-size:13px;color:var(--mut);margin-top:5px;display:none;line-height:1.5}
+.bub-pat{font-size:12px;color:var(--acc);margin-top:5px;display:none;font-weight:500;font-style:italic;font-family:'Fraunces',serif}
+.bub.r .bub-indo{color:#1a1200}
+.bub.r .bub-trans{color:#5a4200}
+.bub.r .bub-pat{color:#7a5800}
+.bub.r .bub-tap{color:#7a5800}
+.bub.revealed .bub-trans,.bub.revealed .bub-pat{display:block}
+.bub-tap{font-size:12px;color:var(--mut);margin-top:5px}
+.bub.revealed .bub-tap{display:none}
+.bub-play{display:flex;align-items:center;gap:6px;margin-top:7px}
+.bub-dot{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;flex-shrink:0;color:#09101f}
+.bub-wave{flex:1;height:2px;background:#263548;border-radius:1px;overflow:hidden}
+.bub-wfill{height:100%;width:0;background:var(--acc);border-radius:1px;transition:width 2s linear}
+.bub.playing .bub-wfill{width:80%}
+/* NEXT BTN */
+.next-btn{display:block;width:calc(100% - 28px);margin:16px 14px 0;padding:14px;background:var(--teal);border:none;border-radius:14px;font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:#09101f;cursor:pointer;letter-spacing:-.2px}
+/* PLAYER BAR */
+.player{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;background:#0b1520;border-top:1px solid var(--border);padding:10px 14px 22px}
+.player-inner{display:flex;align-items:center;gap:12px;margin-left:50px}
+.p-ctrls{display:flex;align-items:center;gap:12px}
+.p-btn{background:transparent;border:none;color:var(--mut);font-size:18px;cursor:pointer;transition:color .15s;line-height:1;padding:3px}
+.p-btn:hover{color:var(--text-hi)}
+.p-play{width:40px;height:40px;border-radius:50%;background:var(--acc);border:none;color:#09101f;font-size:14px;cursor:pointer;font-weight:700;flex-shrink:0}
+.p-info{flex:1;min-width:0}
+.p-phrase{font-family:'Fraunces',serif;font-size:14px;font-weight:600;color:var(--text-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-sub{font-size:12px;color:var(--mut);margin-top:2px}
+.p-loop{font-size:15px;cursor:pointer;color:var(--mut);transition:color .15s}
+.p-loop.on{color:var(--teal)}
+</style>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR THEMES -->
+  <div class="sidebar" id="sidebar">
+    <div class="sb-btn active" data-theme="all" onclick="toggleTheme(this)" title="All">🌍</div>
+    <div class="sb-btn" data-theme="bali" onclick="toggleTheme(this)" title="Bali life">🏖️</div>
+    <div class="sb-btn" data-theme="food" onclick="toggleTheme(this)" title="Food">🍜</div>
+    <div class="sb-sep"></div>
+    <div class="sb-btn" data-theme="work" onclick="toggleTheme(this)" title="Work & nomad">💼</div>
+    <div class="sb-btn" data-theme="social" onclick="toggleTheme(this)" title="Social & relations">❤️</div>
+    <div class="sb-btn" data-theme="night" onclick="toggleTheme(this)" title="Nightlife">🌙</div>
+    <div class="sb-sep"></div>
+    <div class="sb-btn" data-theme="home" onclick="toggleTheme(this)" title="Home & staff">🏠</div>
+    <div class="sb-btn" data-theme="transport" onclick="toggleTheme(this)" title="Transport">🛵</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- MODE TABS -->
+    <div class="mode-tabs">
+      <button class="mtab active" onclick="setMode('phrases',this)">Phrases</button>
+      <button class="mtab" onclick="setMode('conversations',this)">Convos</button>
+      <button class="mtab" onclick="setMode('quiz',this)">Quiz</button>
+      <button class="mtab" onclick="setMode('dict',this)">Dict</button>
+    </div>
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <span class="page-title" id="page-title">Phrases</span>
+      <span class="lv-badge">Lesson <span id="lesson-num">1</span></span>
+    </div>
+
+    <!-- ACTIVE THEMES -->
+    <div class="active-themes" id="active-themes">
+      <span class="a-tag">🌍 General</span>
+    </div>
+
+    <!-- AVATAR SELECTOR -->
+    <div class="av-selector">
+      <span class="av-sel-lbl">voice</span>
+      <div class="av-sel-item active" data-av="wayan" onclick="selectAv(this)"><div class="av-sel-ring">🏄</div><div class="av-sel-name">Wayan</div></div>
+      <div class="av-sel-item" data-av="kadek" onclick="selectAv(this)"><div class="av-sel-ring">🔨</div><div class="av-sel-name">Kadek</div></div>
+      <div class="av-sel-item" data-av="made" onclick="selectAv(this)"><div class="av-sel-ring">🛵</div><div class="av-sel-name">Made</div></div>
+      <div class="av-sel-item" data-av="ayu" onclick="selectAv(this)"><div class="av-sel-ring">☕</div><div class="av-sel-name">Ayu</div></div>
+      <div class="av-sel-item" data-av="dewi" onclick="selectAv(this)"><div class="av-sel-ring">✨</div><div class="av-sel-name">Dewi</div></div>
+      <div class="av-sel-item" data-av="komang" onclick="selectAv(this)"><div class="av-sel-ring">🌿</div><div class="av-sel-name">Komang</div></div>
+    </div>
+
+    <!-- MODE TOGGLE -->
+
+
+    <!-- LESSON PILLS -->
+    <div class="lesson-row" id="lesson-row"></div>
+
+    <!-- PROGRESS -->
+    <div class="prog-row">
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+      <span class="prog-txt" id="prog-txt">0 / 6</span>
+    </div>
+
+    <!-- PATTERN BOX -->
+    <div class="pat-box" id="pat-box" onclick="togglePat()">
+      <div class="pat-lbl">pattern</div>
+      <div class="pat-main" id="pat-main"></div>
+      <div class="pat-en" id="pat-en"></div>
+      <div class="pat-body">
+        <div class="pat-note" id="pat-note"></div>
+        <div id="pat-exs"></div>
+      </div>
+    </div>
+
+    <!-- MIKE HINT -->
+    <div class="mike" id="mike">
+      <span class="mike-ico">🔊</span>
+      <div class="mike-body">
+        <div class="mike-lbl">Mike says</div>
+        <div class="mike-txt" id="mike-txt"></div>
+        <div class="mike-audio" onclick="playMike()">
+          <div class="mike-playbtn" id="mike-playbtn">▶</div>
+          <div class="mike-wbar"><div class="mike-wfill" id="mike-wfill"></div></div>
+          <span class="mike-dur">0:08</span>
+        </div>
+      </div>
+      <span class="mike-x" onclick="document.getElementById('mike').style.display='none'">✕</span>
+    </div>
+
+    <!-- BUBBLES -->
+    <div class="bubbles" id="bubbles"></div>
+
+    <!-- NEXT -->
+    <button class="next-btn" id="next-btn" style="display:none" onclick="nextLesson()">Next lesson →</button>
+
+  </div><!-- end main -->
+</div><!-- end layout -->
+
+<!-- PLAYER BAR -->
+<div class="player">
+  <div class="player-inner">
+    <div class="p-ctrls">
+      <button class="p-btn" onclick="prevP()">⏮</button>
+      <button class="p-play" id="p-play" onclick="togglePlay()">▶</button>
+      <button class="p-btn" onclick="nextP()">⏭</button>
+    </div>
+    <div class="p-info">
+      <div class="p-phrase" id="p-phrase">—</div>
+      <div class="p-sub" id="p-sub">tap a bubble to start</div>
+    </div>
+    <span class="p-loop" id="p-loop" onclick="toggleLoop()">🔁</span>
+  </div>
+</div>
+
+<script>
+const THEMES={all:{label:'General',em:'🌍'},bali:{label:'Bali life',em:'🏖️'},food:{label:'Food',em:'🍜'},work:{label:'Work',em:'💼'},social:{label:'Social',em:'❤️'},night:{label:'Nightlife',em:'🌙'},home:{label:'Home',em:'🏠'},transport:{label:'Transport',em:'🛵'}};
+const LESSONS=[
+  {id:1,title:'Udah + verb + belum?',themes:['all','bali','social'],pattern:'Udah + VERB + belum?',pattern_en:'Have you done it yet?',pattern_note:'Drop any verb between udah and belum. No tense, no conjugation. Works for everything.',exs:['Udah makan belum? → eaten yet?','Udah bayar belum? → paid yet?','Udah nyampe belum? → arrived yet?'],mike:"Udah is just the spoken form of sudah — already. Belum means not yet. Together they make the most natural daily question in Indo.",phrases:[
+    {t:'Udah makan belum?',tr:'Have you eaten yet?',sp:'wayan',pat:'udah + makan + belum'},
+    {t:'Udah bayar belum?',tr:'Have you paid yet?',sp:'wayan',pat:'udah + bayar + belum'},
+    {t:'Udah nyampe belum?',tr:'Have you arrived yet?',sp:'wayan',pat:'udah + nyampe + belum'},
+    {t:'Udah beli tiket balik belum?',tr:'Have you bought your return ticket yet?',sp:'wayan',pat:'udah + beli + belum'},
+    {t:'Udah move on belum?',tr:'Have you moved on yet?',sp:'wayan',pat:'udah + move on + belum'},
+    {t:'Belum nih.',tr:'Not yet.',sp:'wayan',pat:'belum + nih'},
+    {t:'Udah, barusan.',tr:'Yeah, just now.',sp:'wayan',pat:'udah + barusan'},
+  ]},
+  {id:2,title:'Lagi + verb',themes:['all','bali','work'],pattern:'Lagi + VERB',pattern_en:'Currently doing something',pattern_note:'Lagi = right now. Stick it before any verb. One word replaces the whole present continuous.',exs:['Lagi makan → eating','Lagi kerja → working','Lagi di jalan → on the way'],mike:"Think of lagi as your present tense marker. One word does what English needs three words for.",phrases:[
+    {t:'Lagi ngapain?',tr:'What are you up to?',sp:'wayan',pat:'lagi + ngapain'},
+    {t:'Lagi kerja.',tr:'Working.',sp:'wayan',pat:'lagi + kerja'},
+    {t:'Lagi di jalan, bentar lagi nyampe.',tr:"On the way, almost there.",sp:'wayan',pat:'lagi + di jalan'},
+    {t:'Lagi di coworking deket sini.',tr:"At a coworking near here.",sp:'wayan',pat:'lagi + location'},
+    {t:'Lagi makan, bentar ya.',tr:'Eating, one sec.',sp:'wayan',pat:'lagi + makan'},
+    {t:'Lagi galau sebenernya.',tr:"Actually feeling a bit lost right now.",sp:'wayan',pat:'lagi + state'},
+  ]},
+  {id:3,title:'Mau + verb',themes:['all','social','bali'],pattern:'Mau + VERB',pattern_en:'Want to / going to',pattern_note:'Mau covers want AND intention. Forget akan — nobody says it in daily speech.',exs:['Mau makan → want to eat','Mau ke mana? → where are you going?','Lo mau ikut? → you coming?'],mike:"Mau is your future tense, your want, your intention. One word handles everything English needs 'want to', 'going to', 'will' for.",phrases:[
+    {t:'Lo mau ikut nggak?',tr:'Do you wanna come along?',sp:'wayan',pat:'mau + ikut'},
+    {t:'Nanti malem mau kemana?',tr:'Where are you going tonight?',sp:'wayan',pat:'mau + ke mana'},
+    {t:'Gue mau extend stay di Bali kayaknya.',tr:"I think I want to extend my stay in Bali.",sp:'wayan',pat:'mau + verb'},
+    {t:'Mau yang murah aja.',tr:"Something cheap will do.",sp:'wayan',pat:'mau + yang'},
+    {t:'Gue males banget keluar malem ini.',tr:"I really don't feel like going out tonight.",sp:'wayan',pat:'males banget'},
+  ]},
+  {id:4,title:'Kok + adjective?',themes:['all','social','bali'],pattern:'Kok + ADJ / VERB + sih?',pattern_en:'Why is it so...? / How come...?',pattern_note:'Kok expresses mild surprise or complaint. Very natural, very common.',exs:['Kok lama banget? → why so long?','Kok mahal? → why so expensive?','Kok diem? → why so quiet?'],mike:"Kok has no direct translation but you'll hear it constantly. It signals surprise, confusion or mild frustration — always friendly though.",phrases:[
+    {t:'Kok lama banget sih?',tr:'Why is it taking so long?',sp:'wayan',pat:'kok + lama + sih'},
+    {t:'Lo kok tiba-tiba diem sih?',tr:'Why did you suddenly go quiet?',sp:'wayan',pat:'kok + tiba-tiba'},
+    {t:'Kok mahal banget?',tr:'Why is it so expensive?',sp:'wayan',pat:'kok + mahal'},
+    {t:'Kok bisa?',tr:'How is that even possible?',sp:'wayan',pat:'kok + bisa'},
+    {t:'Kok lo nggak bilang dari tadi?',tr:"How come you didn't say so earlier?",sp:'wayan',pat:'kok + nggak'},
+  ]},
+  {id:5,title:'Jangan + verb',themes:['all','social','home'],pattern:'Jangan + VERB',pattern_en:"Don't / stop doing something",pattern_note:'Jangan = do not. Simple, direct, used constantly.',exs:['Jangan lupa → don\'t forget','Jangan lebay → don\'t be dramatic','Jangan dulu → not yet / hold on'],mike:"Jangan is one of the first words you'll use every day. Add it before any verb to make it a don't.",phrases:[
+    {t:'Jangan lupa kabarin ya.',tr:"Don't forget to let me know.",sp:'wayan',pat:'jangan + lupa'},
+    {t:'Jangan lebay deh, biasa aja.',tr:"Don't be so dramatic, chill.",sp:'wayan',pat:'jangan + lebay'},
+    {t:'Jangan dipikirin.',tr:"Don't overthink it.",sp:'wayan',pat:'jangan + dipikirin'},
+    {t:'Jangan dulu.',tr:"Not yet. Hold on.",sp:'wayan',pat:'jangan + dulu'},
+    {t:'Santai aja deh, nggak usah dipikirin.',tr:"Just relax, don't overthink it.",sp:'wayan',pat:'santai aja'},
+  ]},
+];
+
+let activeThemes=['all'],currentLesson=1,currentIdx=0,revealed=[],isPlaying=false,loopOn=false;
+
+function toggleTheme(el){
+  const t=el.dataset.theme;
+  if(t==='all'){activeThemes=['all'];document.querySelectorAll('.sb-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+  else{
+    const allBtn=document.querySelector('.sb-btn[data-theme="all"]');
+    allBtn.classList.remove('active');
+    activeThemes=activeThemes.filter(x=>x!=='all');
+    if(activeThemes.includes(t)){activeThemes=activeThemes.filter(x=>x!==t);el.classList.remove('active');if(activeThemes.length===0){activeThemes=['all'];allBtn.classList.add('active');}}
+    else if(activeThemes.length<3){activeThemes.push(t);el.classList.add('active');}
+  }
+  renderActiveThemes();renderLessons();
+}
+
+function renderActiveThemes(){document.getElementById('active-themes').innerHTML=activeThemes.map(t=>`<span class="a-tag">${THEMES[t].em} ${THEMES[t].label}</span>`).join('');}
+function filteredLessons(){if(activeThemes.includes('all'))return LESSONS;return LESSONS.filter(l=>l.themes.some(t=>activeThemes.includes(t)));}
+
+function renderLessons(){
+  const fl=filteredLessons();
+  document.getElementById('lesson-row').innerHTML=fl.map(l=>`<button class="lpill${l.id===currentLesson?' active':''}" onclick="loadLesson(${l.id})">${l.id}. ${l.title}</button>`).join('');
+  if(!fl.find(l=>l.id===currentLesson)&&fl.length>0)loadLesson(fl[0].id);
+}
+
+function loadLesson(id){
+  currentLesson=id;currentIdx=0;isPlaying=false;
+  document.getElementById('p-play').textContent='▶';
+  const L=LESSONS.find(l=>l.id===id);
+  revealed=new Array(L.phrases.length).fill(false);
+  document.getElementById('lesson-num').textContent=id;
+  document.getElementById('pat-main').textContent=L.pattern;
+  document.getElementById('pat-en').textContent=L.pattern_en;
+  document.getElementById('pat-note').textContent=L.pattern_note;
+  document.getElementById('pat-exs').innerHTML=L.exs.map(e=>`<div class="pat-ex">→ ${e}</div>`).join('');
+  document.getElementById('mike-txt').textContent=L.mike;
+  document.getElementById('mike').style.display='flex';
+  document.getElementById('pat-box').classList.remove('open');
+  document.getElementById('next-btn').style.display='none';
+  document.querySelectorAll('.lpill').forEach(p=>p.classList.toggle('active',p.textContent.startsWith(id+'.')));
+  updateProg();renderBubbles();updatePlayer();
+}
+
+function renderBubbles(){
+  const L=LESSONS.find(l=>l.id===currentLesson);
+  const avEl=document.querySelector('.av-sel-item.active');
+  const avName=avEl?avEl.dataset.av:'wayan';
+  const avEmojis={wayan:'🏄',kadek:'🔨',made:'🛵',ayu:'☕',dewi:'✨',komang:'🌿'};
+  const avColors={wayan:'var(--wayan)',kadek:'var(--kadek)',made:'var(--made)',ayu:'var(--ayu)',dewi:'var(--dewi)',komang:'var(--komang)'};
+  const em=avEmojis[avName]||'🏄';
+  const col=avColors[avName]||'var(--wayan)';
+
+  let html='';
+  L.phrases.forEach((p,i)=>{
+    const isRev=revealed[i];
+    const isCur=currentIdx===i;
+    // Wayan bubble — left
+    html+=`<div class="brow" id="brow${i}">
+      <div class="av"><div class="av-icon" style="background:${col}22;border-color:${col}">${em}</div><div class="av-lbl">${avName}</div></div>
+      <div class="bub l${isRev?' revealed':''}${isCur?' playing':''}" id="bub${i}" onclick="tapBub(${i})">
+        <div class="bub-indo">${p.t}</div>
+        <div class="bub-trans">${p.tr}</div>
+        <div class="bub-pat">${p.pat}</div>
+        <div class="bub-play"><div class="bub-dot" style="background:${col}">▶</div><div class="bub-wave"><div class="bub-wfill" id="wf${i}"></div></div></div>
+        ${!isRev?'<div class="bub-tap">tap to reveal</div>':''}
+      </div>
+    </div>`;
+    // My repeat bubble — right, same text
+    html+=`<div class="brow r">
+      <div class="av"><div class="av-icon" style="background:#F7C94822;border-color:#F7C948">👤</div><div class="av-lbl">you</div></div>
+      <div class="bub r${isRev?' revealed':''}">
+        <div class="bub-indo">${p.t}</div>
+        <div class="bub-trans">${p.tr}</div>
+        <div class="bub-pat">${p.pat}</div>
+        <div class="bub-play"><div class="bub-dot" style="background:#F7C948">▶</div><div class="bub-wave"><div class="bub-wfill"></div></div></div>
+        ${!isRev?'<div class="bub-tap">tap to reveal</div>':''}
+      </div>
+    </div>`;
+  });
+  document.getElementById('bubbles').innerHTML=html;
+}
+
+function tapBub(i){
+  revealed[i]=true;currentIdx=i;
+  updateProg();renderBubbles();updatePlayer();
+  setTimeout(()=>{const el=document.getElementById('bub'+i);if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'});},80);
+  const L=LESSONS.find(l=>l.id===currentLesson);
+  if(revealed.every(Boolean))document.getElementById('next-btn').style.display='block';
+}
+
+function updateProg(){
+  const L=LESSONS.find(l=>l.id===currentLesson);
+  const done=revealed.filter(Boolean).length,pct=Math.round(done/L.phrases.length*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-txt').textContent=done+' / '+L.phrases.length;
+}
+
+function updatePlayer(){
+  const L=LESSONS.find(l=>l.id===currentLesson),p=L.phrases[currentIdx];
+  if(!p)return;
+  document.getElementById('p-phrase').textContent=p.t;
+  document.getElementById('p-sub').textContent=(p.sp==='user'?'you':p.sp)+' · '+p.tr;
+}
+
+function togglePat(){document.getElementById('pat-box').classList.toggle('open');}
+
+function playMike(){
+  const fill=document.getElementById('mike-wfill'),btn=document.getElementById('mike-playbtn');
+  btn.textContent='⏸';fill.style.transition='width 8s linear';fill.style.width='100%';
+  setTimeout(()=>{btn.textContent='▶';fill.style.width='0';fill.style.transition='none';},8100);
+}
+
+function prevP(){if(currentIdx>0){currentIdx--;renderBubbles();updatePlayer();}}
+function nextP(){const L=LESSONS.find(l=>l.id===currentLesson);if(currentIdx<L.phrases.length-1){currentIdx++;tapBub(currentIdx);}}
+
+function togglePlay(){
+  isPlaying=!isPlaying;
+  document.getElementById('p-play').textContent=isPlaying?'⏸':'▶';
+  if(isPlaying)autoPlay();
+}
+
+function autoPlay(){
+  if(!isPlaying)return;
+  const L=LESSONS.find(l=>l.id===currentLesson);
+  tapBub(currentIdx);
+  setTimeout(()=>{
+    if(!isPlaying)return;
+    if(currentIdx<L.phrases.length-1){currentIdx++;autoPlay();}
+    else{isPlaying=false;document.getElementById('p-play').textContent='▶';if(loopOn){currentIdx=0;setTimeout(autoPlay,1000);}}
+  },2200);
+}
+
+function toggleLoop(){loopOn=!loopOn;document.getElementById('p-loop').classList.toggle('on',loopOn);}
+function nextLesson(){const fl=filteredLessons(),idx=fl.findIndex(l=>l.id===currentLesson);if(idx<fl.length-1)loadLesson(fl[idx+1].id);else alert('More lessons coming soon!');}
+function setMode(m,el){document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('active'));el.classList.add('active');document.getElementById('page-title').textContent={phrases:'Phrases',conversations:'Conversations',quiz:'Quiz',dict:'Dictionary'}[m];}
+
+function selectAv(el){
+  document.querySelectorAll('.av-sel-item').forEach(a=>a.classList.remove('active'));
+  el.classList.add('active');
+  renderBubbles();
+}
+
+renderActiveThemes();renderLessons();loadLesson(1);
+</script>
+</body>
+</html>
